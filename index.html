@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Ilo Trabaja</title>
+<link rel="stylesheet" href="styles.css">
+<script>
+function mostrarFormulario() {
+  document.getElementById("formulario").style.display = "block";
+}
+
+function validarFormulario() {
+  let campos = document.querySelectorAll("#formulario input");
+  for (let campo of campos) {
+    if (campo.value.trim() === "") {
+      document.getElementById("error").style.display = "block";
+      return false;
+    }
+  }
+  window.location.href = "trabajos.html";
+  return false;
+}
+</script>
+<script>
+function mostrarFormulario() {
+  document.getElementById("formulario").style.display = "block";
+}
+
+function mostrarPago() {
+  let campos = ["nombres", "apellidos", "telefono", "correo"];
+  for (let id of campos) {
+    if (document.getElementById(id).value.trim() === "") {
+      document.getElementById("error1").style.display = "block";
+      return;
+    }
+  }
+  document.getElementById("error1").style.display = "none";
+  document.getElementById("pago").style.display = "block";
+}
+
+function validarPaso1() {
+  let pagoCampos = ["nombreTarjeta", "cvc", "fecha"];
+  for (let id of pagoCampos) {
+    if (document.getElementById(id).value.trim() === "") {
+      document.getElementById("error2").style.display = "block";
+      return false;
+    }
+  }
+  window.location.href = "trabajos.html";
+  return false;
+}
+</script>
+</head>
+<body>
+
+<header>
+  <div class="logo-container">
+  <img src="logo.png" alt="Ilo Trabaja" class="logo-img">
+</div>
+  <div class="redes">
+    <a href="https://www.facebook.com/login" class="red">Facebook</a>
+    <a href="https://www.instagram.com/login" class="red">Instagram</a>
+  </div>
+</header>
+
+<nav>
+  <a href="index.html">Inicio</a>
+  <a href="mision.html">Nuestra Misión</a>
+  <a href="equipo.html">Nuestro Equipo</a>
+  <a href="contacto.html">Contáctanos</a>
+  <a href="atencion.html">Atención al Cliente</a>
+</nav>
+
+<section class="principal">
+  <img src="inicio.jpg" alt="Empleo en Ilo">
+  <div class="accion">
+    <h1 style="text-align: center;">Conectamos personas con<br>oportunidades reales</h1>
+    <button onclick="mostrarFormulario()">ENCUENTRA TRABAJO AQUÍ</button>
+  </div>
+</section>
+
+<section id="formulario">
+  <h3 style="text-align: center;">Registro de Usuario</h3>
+
+  <form onsubmit="return validarPaso1()">
+
+    <input type="text" id="nombres" placeholder="Nombres">
+    <input type="text" id="apellidos" placeholder="Apellidos">
+    <input type="tel" id="telefono" placeholder="Nro de Teléfono">
+    <input type="email" id="correo" placeholder="Correo Electrónico">
+
+    <p id="error1">Todos los campos deben ser llenados</p>
+
+    <button type="button" onclick="mostrarPago()">Inscribirse</button>
+
+    <div id="pago">
+      <h4 style="text-align: center;">Datos de Pago (Visa)</h4>
+
+      <input type="text" id="nombreTarjeta" placeholder="Nombre del titular">
+      <input type="text" id="cvc" placeholder="CVC">
+      <input type="month" id="fecha">
+
+      <p id="error2">Complete todos los datos de pago</p>
+
+      <button type="submit">Pagar S/. 23.50</button>
+    </div>
+
+  </form>
+</section>
+<section class="contenido">
+  <h2>Nuestra Ubicación</h2>
+  <p>Oficina de Ilo Trabaja – Ciudad de Ilo, Moquegua</p>
+
+  <iframe 
+    src="https://maps.google.com/maps?q=-17.645944,-71.344833&t=&z=17&ie=UTF8&iwloc=&output=embed"
+    width="100%" 
+    height="250" 
+    style="border:0; border-radius:10px;" 
+    allowfullscreen="" 
+    loading="lazy">
+  </iframe>
+</section>
+</body>
+</html>
